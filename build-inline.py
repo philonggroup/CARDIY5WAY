@@ -9,6 +9,8 @@ OLD_MARK = '<!-- ===== CHUẨN XUẤT EXCEL PHI LONG (plg-excel.js) ===== -->'
 
 NAMES = {
  'baogia.html':                             ('PHIẾU BÁO GIÁ & NGHIỆM THU','PhieuBaoGia_NghiemThu'),
+ 'baogia.taodon.html':                      ('PHIẾU BÁO GIÁ - TẠO ĐƠN','PhieuBaoGia_TaoDon'),
+ 'baogia03.lop.html':                       ('PHIẾU BÁO GIÁ LỐP','PhieuBaoGia_Lop'),
  'phieukiemtra.html':                       ('PHIẾU KIỂM TRA XE','PhieuKiemTraXe'),
  'philongauto.baocaothuchi.html':           ('BÁO CÁO THU CHI NGÀY','BaoCaoThuChiNgay'),
  'philongauto.congnokh.html':               ('BÁO CÁO CÔNG NỢ KHÁCH HÀNG','CongNoKhachHang'),
@@ -36,6 +38,7 @@ for f,(ten,tenfile) in sorted(NAMES.items()):
              + '<script>\n' + js + '\n</script>\n' + END + '\n')
     block = block.replace("u'", "'")   # repr python2-style an toàn
     assert '</body>' in s, f
-    s = s.replace('</body>', block + '</body>', 1)
+    i = s.rfind('</body>')          # CHEN VAO </body> CUOI CUNG: co file co chuoi '</body>' nam trong JS
+    s = s[:i] + block + s[i:]
     io.open(f,'w',encoding='utf-8').write(s)
     print('nhúng OK:', f)
