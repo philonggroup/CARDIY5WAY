@@ -583,8 +583,12 @@ function napAPI(kemCT){
     if(j.cheDo==='BC'){
       var tongDC=0, soGC=0;
       khRows.forEach(function(r){ tongDC+=(r.dc||0); if(r.gc) soGC++; });
-      html+='<br>Kỳ đang đặt trong file: <b>'+esc(j.kyFile.tu)+' — '+esc(j.kyFile.den)+'</b>. '
-          +'Số trên bảng <b>khớp 100%</b> với tab BC TỔNG NỢ 3 CHI NHÁNH.';
+      if(j.ghiChu){
+        html+='<br>'+esc(j.ghiChu);
+      } else {
+        html+='<br>Kỳ đang đặt trong file: <b>'+esc(j.kyFile.tu)+' — '+esc(j.kyFile.den)+'</b>. '
+            +'Số trên bảng <b>khớp 100%</b> với tab BC TỔNG NỢ 3 CHI NHÁNH.';
+      }
       if(tongDC) html+='<br>Trong đó có <b>'+fmt0(tongDC)+' đ</b> điều chỉnh khớp APP trên '+soGC+' khách hàng (xem cột ghi chú của file).';
       html+='</div>';
     } else {
