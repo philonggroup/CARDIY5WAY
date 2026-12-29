@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CHI TIẾT BÁN HÀNG - PHI LONG</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Times New Roman",Times,serif;margin:0;padding:10px;background:#f1f3f5;font-size:13px;color:#000}
+.thanh,.giay{max-width:1100px;margin:0 auto}
+.thanh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.thanh input,.thanh button{font:inherit;padding:6px 10px}
+.thanh button{background:#0070C0;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.giay{background:#fff;padding:14px 16px}
+h1{text-align:center;font-size:18px;margin:0 0 8px}
+.tt{line-height:1.7}.ok{color:#14612c;font-weight:bold}.lech{color:#b00;font-weight:bold}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+th,td{border:1px solid #000;padding:3px 5px;vertical-align:middle}
+th{background:#0070C0;color:#fff}
+tr.tong td{background:#ff0;font-weight:bold}
+td.r{text-align:right;white-space:nowrap}td.c{text-align:center}tr.thu td{font-style:italic}
+.ky{display:flex;justify-content:space-around;margin-top:14px;height:80px;text-align:center}
+@media print{body{background:#fff;padding:0;font-size:11pt}.thanh{display:none}.giay{max-width:none;padding:0}@page{size:A4 landscape;margin:10mm}thead{display:table-header-group}tr{break-inside:avoid}}
+</style></head><body>
+<div class="thanh">Từ ngày <input type="date" id="tu"> Đến ngày <input type="date" id="den">
+<button onclick="window.print()">In / Lưu PDF</button><button onclick="excel()">Xuất Excel</button></div>
+<div class="giay" id="giay"></div>
+<script>
+/* Du lieu nam sau dau # cua link: trinh duyet KHONG gui phan nay len may chu.
+   kh, bd (cong no ban dau), pt (con no tren app)
+   hh = dong hang : ngay~id_dh~ten_sp~sl~don_gia~thanh_tien
+   dh = don hang  : ngay~id_dh~thanh_tien_sau_ck~chi_nhanh
+   tc = thu/chi   : ngay~so_phieu~dien_giai~so_tien(chi tra khach = so am)~chi_nhanh
+   cac dong noi bang ^ , ngay dang yyyy-mm-dd */
+var P = new URLSearchParams(window.DEMO || location.hash.slice(1));
+function rows(k){return (P.get(k)||'').split('^').map(function(s){return s.trim().replace(/^,|,$/g,'').trim()}).filter(Boolean).map(function(s){return s.split('~')})}
+function num(v){var s=String(v||'').trim(),am=/^-/.test(s);s=s.replace(/[.,]00$/,'').replace(/[^0-9]/g,'');return (am?-1:1)*Number(s||0)}
+function vn(n){return Math.round(n).toLocaleString('vi-VN')}
+function dmy(d){return d?d.split('-').reverse().join('/'):''}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var lines=[];
+(function(){
+  var hang={};rows('hh').forEach(function(r){(hang[r[1]]=hang[r[1]]||[]).push(r)});
+  rows('dh').forEach(function(d){
+    var ngay=d[0],ma=d[1],tong=num(d[2]),cn=d[3]||'',ds=hang[ma]||[],cong=0;
+    ds.forEach(function(r){var t=num(r[5]);cong+=t;lines.push({ngay:ngay,ct:ma,dg:r[2],sl:r[3],gia:num(r[4]),no:t,co:0,cn:cn,k:0})});
+    var lech=tong-cong;
+    if(lech!==0)lines.push({ngay:ngay,ct:ma,dg:ds.length?(lech<0?'Chiết khấu đơn hàng':'Phụ thu / VAT đơn hàng'):'Đơn hàng (không có dòng hàng)',sl:'',gia:0,no:lech,co:0,cn:cn,k:0});
+  });
+  rows('tc').forEach(function(r){lines.push({ngay:r[0],ct:r[1],dg:r[2],sl:'',gia:0,no:0,co:num(r[3]),cn:r[4]||'',k:1})});
+  lines.sort(function(a,b){return a.ngay.localeCompare(b.ngay)||a.k-b.k||a.ct.localeCompare(b.ct)});
+})();
+
+function ve(){
+  var tu=document.getElementById('tu').value,den=document.getElementById('den').value,g=document.getElementById('giay');
+  if(!P.get('kh')){g.innerHTML='<p class="lech">Chưa có dữ liệu. Mở trang này từ nút IN CHI TIẾT BÁN HÀNG trong app.</p>';return}
+  if(tu&&den&&tu>den){g.innerHTML='<p class="lech">Từ ngày đang sau Đến ngày.</p>';return}
+  var dau=num(P.get('bd')),du,no=0,co=0,h='',i=0,cuoiTatCa=dau;
+  lines.forEach(function(l){cuoiTatCa+=l.no-l.co;if(tu&&l.ngay<tu)dau+=l.no-l.co});
+  du=dau;
+  lines.filter(function(l){return(!tu||l.ngay>=tu)&&(!den||l.ngay<=den)}).forEach(function(l){
+    du+=l.no-l.co;no+=l.no;co+=l.co;i++;
+    h+='<tr'+(l.k?' class="thu"':'')+'><td class="c">'+i+'</td><td class="c">'+esc(l.ct)+'<br>'+dmy(l.ngay)+'</td><td>'+esc(l.dg)+'</td><td class="c">'+esc(l.sl)+'</td><td class="r">'+(l.gia?vn(l.gia):'')+'</td><td class="r">'+(l.no?vn(l.no):'')+'</td><td class="r">'+(l.co?vn(l.co):'')+'</td><td class="r">'+vn(du)+'</td><td class="c">'+esc(l.cn)+'</td></tr>';
+  });
+  var app=P.has('pt')?num(P.get('pt')):null;
+  var dc=app===null?'':Math.abs(cuoiTatCa-app)<1?'<span class="ok">✓ Khớp số Còn nợ trên app</span>':'<span class="lech">⚠ Sổ chi tiết '+vn(cuoiTatCa)+' lệch '+vn(cuoiTatCa-app)+' so với Còn nợ trên app ('+vn(app)+')</span>';
+  g.innerHTML='<h1>CHI TIẾT BÁN HÀNG</h1><div class="tt">Từ ngày: <b>'+(dmy(tu)||'đầu sổ')+'</b><br>Đến ngày: <b>'+(dmy(den)||'nay')+'</b><br>Khách Hàng: <b>'+esc(P.get('kh'))+'</b><br>'+dc+'</div>'+
+  '<table><thead><tr><th rowspan="2">STT</th><th rowspan="2">Chứng từ /<br>Ngày tháng</th><th rowspan="2">Diễn giải / Sản Phẩm</th><th rowspan="2">Số Lượng</th><th rowspan="2">Đơn Giá</th><th colspan="2">Số tiền phát sinh</th><th>Còn Lại</th><th rowspan="2">CHI NHÁNH</th></tr><tr><th>Thành Tiền</th><th>Đã thu (Có)</th><th>(Số dư)</th></tr></thead><tbody>'+
+  '<tr class="tong"><td colspan="5" class="r">TỔNG ĐẾN NGÀY '+(dmy(den)||'nay')+'</td><td class="r">'+vn(no)+'</td><td class="r">'+vn(co)+'</td><td class="r">'+vn(du)+'</td><td></td></tr>'+
+  '<tr><td colspan="7" class="r"><b>Số dư đầu kỳ</b></td><td class="r"><b>'+vn(dau)+'</b></td><td></td></tr>'+h+'</tbody></table>'+
+  '<div class="ky"><div><b>Người lập biểu</b></div><div><b>Kế toán</b></div><div><b>Khách hàng xác nhận</b></div></div>';
+}
+function excel(){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"></head><body>'+document.getElementById('giay').innerHTML+'</body></html>'],{type:'application/vnd.ms-excel'}));
+  a.download='CHI_TIET_BAN_HANG.xls';a.click();
+}
+document.getElementById('tu').value=P.get('tu')||'';
+document.getElementById('den').value=P.get('den')||'';
+document.getElementById('tu').onchange=document.getElementById('den').onchange=ve;
+ve();window.onhashchange=function(){location.reload()};
+</script></body></html>
