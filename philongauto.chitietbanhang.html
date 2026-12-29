@@ -2,26 +2,26 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>CHI TIẾT BÁN HÀNG - PHI LONG</title>
+<title>Chi tiết bán hàng - Phi Long</title>
 <style>
-*{box-sizing:border-box}body{font-family:"Times New Roman",Times,serif;margin:0;padding:10px;background:#f1f3f5;font-size:13px;color:#000}
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:10px;background:#f1f3f5;font-size:14px;color:#000}
 .thanh,.giay{max-width:1100px;margin:0 auto}
 .thanh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .thanh input,.thanh button{font:inherit;padding:6px 10px}
 .thanh button{background:#0070C0;color:#fff;border:0;border-radius:4px;cursor:pointer}
 .giay{background:#fff;padding:14px 16px}
-h1{text-align:center;font-size:18px;margin:0 0 8px}
+h1{text-align:center;font-size:22px;margin:0 0 8px}
 .tt{line-height:1.7}.ok{color:#14612c;font-weight:bold}.lech{color:#b00;font-weight:bold}
 table{border-collapse:collapse;width:100%;margin-top:6px}
-th,td{border:1px solid #000;padding:3px 5px;vertical-align:middle}
+th,td{border:1px solid #555;padding:5px 6px;line-height:1.35;vertical-align:middle}
 th{background:#0070C0;color:#fff}
 tr.tong td{background:#ff0;font-weight:bold}
-td.r{text-align:right;white-space:nowrap}td.c{text-align:center}tr.thu td{font-style:italic}
+td.r{text-align:right;white-space:nowrap}td.ct{font-size:12px;text-align:center;white-space:nowrap}td.c{text-align:center}tr.thu td{font-style:italic}
 .ky{display:flex;justify-content:space-around;margin-top:14px;height:80px;text-align:center}
-@media print{body{background:#fff;padding:0;font-size:11pt}.thanh{display:none}.giay{max-width:none;padding:0}@page{size:A4 landscape;margin:10mm}thead{display:table-header-group}tr{break-inside:avoid}}
+@media print{body{background:#fff;padding:0;font-size:12pt}td.ct{font-size:10pt}th,td{padding:3px 4px}th,tr.tong td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.thanh{display:none}.giay{max-width:none;padding:0}@page{size:A4 landscape;margin:10mm}thead{display:table-header-group}tr{break-inside:avoid}}
 </style></head><body>
 <div class="thanh">Từ ngày <input type="date" id="tu"> Đến ngày <input type="date" id="den">
-<button onclick="window.print()">In / Lưu PDF</button><button onclick="excel()">Xuất Excel</button></div>
+<button onclick="window.print()">In / Lưu PDF</button><button onclick="excel()">Xuất Excel</button><span id="dc"></span></div>
 <div class="giay" id="giay"></div>
 <script>
 /* Du lieu nam sau dau # cua link: trinh duyet KHONG gui phan nay len may chu.
@@ -36,6 +36,14 @@ function num(v){var s=String(v||'').trim(),am=/^-/.test(s);s=s.replace(/[.,]00$/
 function vn(n){return Math.round(n).toLocaleString('vi-VN')}
 function dmy(d){return d?d.split('-').reverse().join('/'):''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* Chu viet hoa toan bo -> hoa dau, con lai thuong. Giu nguyen ma, kich co (co so) va chu viet tat. */
+var TAT=/^(DL|DOT|VAT|SUV|ABS|BIDV|SC|LTX|HP|XM|AT|MT|HT|A|B)$/,HIEU=/^(AISIN|MICHELIN|KUMHO|BOSCH|CASTROL|TOYOTA|FORD|HONDA|HYUNDAI|MAZDA|KIA)$/;
+function inHoa(s){var c=String(s).replace(/[^\p{L}]/gu,'');if(!c)return false;return c.split('').filter(function(x){return x!==x.toLocaleLowerCase('vi')}).length/c.length>0.7}
+function hoaDau(w){return w.toLocaleLowerCase('vi').replace(/\p{L}/u,function(x){return x.toLocaleUpperCase('vi')})}
+function chu(s,ten){s=String(s==null?'':s).normalize('NFC').replace(/\s+/g,' ').trim();if(!inHoa(s))return s;var dau=true;
+  return s.split(' ').map(function(w){var l=w.replace(/[^\p{L}\p{N}]/gu,'');if(!l)return w;var r;
+    if(/\p{N}/u.test(l)||TAT.test(l))r=w;else if(ten||dau||HIEU.test(l))r=hoaDau(w);else r=w.toLocaleLowerCase('vi');dau=false;return r}).join(' ')}
 
 var lines=[];
 (function(){
@@ -52,26 +60,27 @@ var lines=[];
 
 function ve(){
   var tu=document.getElementById('tu').value,den=document.getElementById('den').value,g=document.getElementById('giay');
-  if(!P.get('kh')){g.innerHTML='<p class="lech">Chưa có dữ liệu. Mở trang này từ nút IN CHI TIẾT BÁN HÀNG trong app.</p>';return}
+  if(!P.get('kh')){g.innerHTML='<p class="lech">Chưa có dữ liệu. Mở trang này từ nút In chi tiết bán hàng trong app.</p>';return}
   if(tu&&den&&tu>den){g.innerHTML='<p class="lech">Từ ngày đang sau Đến ngày.</p>';return}
   var dau=num(P.get('bd')),du,no=0,co=0,h='',i=0,cuoiTatCa=dau;
   lines.forEach(function(l){cuoiTatCa+=l.no-l.co;if(tu&&l.ngay<tu)dau+=l.no-l.co});
   du=dau;
   lines.filter(function(l){return(!tu||l.ngay>=tu)&&(!den||l.ngay<=den)}).forEach(function(l){
     du+=l.no-l.co;no+=l.no;co+=l.co;i++;
-    h+='<tr'+(l.k?' class="thu"':'')+'><td class="c">'+i+'</td><td class="c">'+esc(l.ct)+'<br>'+dmy(l.ngay)+'</td><td>'+esc(l.dg)+'</td><td class="c">'+esc(l.sl)+'</td><td class="r">'+(l.gia?vn(l.gia):'')+'</td><td class="r">'+(l.no?vn(l.no):'')+'</td><td class="r">'+(l.co?vn(l.co):'')+'</td><td class="r">'+vn(du)+'</td><td class="c">'+esc(l.cn)+'</td></tr>';
+    h+='<tr'+(l.k?' class="thu"':'')+'><td class="c">'+i+'</td><td class="ct">'+esc(l.ct)+'<br>'+dmy(l.ngay)+'</td><td>'+esc(chu(l.dg))+'</td><td class="c">'+esc(l.sl)+'</td><td class="r">'+(l.gia?vn(l.gia):'')+'</td><td class="r">'+(l.no?vn(l.no):'')+'</td><td class="r">'+(l.co?vn(l.co):'')+'</td><td class="r">'+vn(du)+'</td><td class="c">'+esc(l.cn)+'</td></tr>';
   });
   var app=P.has('pt')?num(P.get('pt')):null;
   var dc=app===null?'':Math.abs(cuoiTatCa-app)<1?'<span class="ok">✓ Khớp số Còn nợ trên app</span>':'<span class="lech">⚠ Sổ chi tiết '+vn(cuoiTatCa)+' lệch '+vn(cuoiTatCa-app)+' so với Còn nợ trên app ('+vn(app)+')</span>';
-  g.innerHTML='<h1>CHI TIẾT BÁN HÀNG</h1><div class="tt">Từ ngày: <b>'+(dmy(tu)||'đầu sổ')+'</b><br>Đến ngày: <b>'+(dmy(den)||'nay')+'</b><br>Khách Hàng: <b>'+esc(P.get('kh'))+'</b><br>'+dc+'</div>'+
-  '<table><thead><tr><th rowspan="2">STT</th><th rowspan="2">Chứng từ /<br>Ngày tháng</th><th rowspan="2">Diễn giải / Sản Phẩm</th><th rowspan="2">Số Lượng</th><th rowspan="2">Đơn Giá</th><th colspan="2">Số tiền phát sinh</th><th>Còn Lại</th><th rowspan="2">CHI NHÁNH</th></tr><tr><th>Thành Tiền</th><th>Đã thu (Có)</th><th>(Số dư)</th></tr></thead><tbody>'+
-  '<tr class="tong"><td colspan="5" class="r">TỔNG ĐẾN NGÀY '+(dmy(den)||'nay')+'</td><td class="r">'+vn(no)+'</td><td class="r">'+vn(co)+'</td><td class="r">'+vn(du)+'</td><td></td></tr>'+
+  document.getElementById('dc').innerHTML=dc;
+  g.innerHTML='<h1>Chi tiết bán hàng</h1><div class="tt">Từ ngày: <b>'+(dmy(tu)||'đầu sổ')+'</b><br>Đến ngày: <b>'+(dmy(den)||'nay')+'</b><br>Khách hàng: <b>'+esc(chu(P.get('kh'),true))+'</b></div>'+
+  '<table><thead><tr><th rowspan="2">STT</th><th rowspan="2">Chứng từ /<br>Ngày tháng</th><th rowspan="2">Diễn giải / Sản phẩm</th><th rowspan="2">Số lượng</th><th rowspan="2">Đơn giá</th><th colspan="2">Số tiền phát sinh</th><th>Còn lại</th><th rowspan="2">Chi nhánh</th></tr><tr><th>Thành tiền</th><th>Đã thu (Có)</th><th>(Số dư)</th></tr></thead><tbody>'+
+  '<tr class="tong"><td colspan="5" class="r">Tổng đến ngày '+(dmy(den)||'nay')+'</td><td class="r">'+vn(no)+'</td><td class="r">'+vn(co)+'</td><td class="r">'+vn(du)+'</td><td></td></tr>'+
   '<tr><td colspan="7" class="r"><b>Số dư đầu kỳ</b></td><td class="r"><b>'+vn(dau)+'</b></td><td></td></tr>'+h+'</tbody></table>'+
   '<div class="ky"><div><b>Người lập biểu</b></div><div><b>Kế toán</b></div><div><b>Khách hàng xác nhận</b></div></div>';
 }
 function excel(){
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"></head><body>'+document.getElementById('giay').innerHTML+'</body></html>'],{type:'application/vnd.ms-excel'}));
+  a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:13pt}table{border-collapse:collapse}th,td{border:.5pt solid #555}th{background:#0070C0;color:#fff}tr.tong td{background:#ff0;font-weight:bold}</style></head><body>'+document.getElementById('giay').innerHTML+'</body></html>'],{type:'application/vnd.ms-excel'}));
   a.download='CHI_TIET_BAN_HANG.xls';a.click();
 }
 document.getElementById('tu').value=P.get('tu')||'';
