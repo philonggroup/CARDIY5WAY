@@ -7,8 +7,8 @@
  * CHUẨN ĐỊNH DẠNG (chốt 22/10/2026):
  *   - Phông chữ      : Times New Roman
  *   - Cỡ chữ         : nội dung 12 | tiêu đề 16 đậm | ghi chú 11 nghiêng
- *   - Màu thương hiệu: #0B5394 (nền tiêu đề bảng, chữ trắng đậm)
- *   - Dòng tổng cộng : nền #DCE6F1, chữ đậm
+ *   - Màu thương hiệu: #0A4DA2 (nền tiêu đề bảng, chữ trắng đậm)
+ *   - Dòng tổng cộng : nền #E3EDF9, chữ đậm
  *   - Khung viền     : thin, màu #000000, toàn bộ ô dữ liệu
  *   - Định dạng số   : #,##0 (tiền) | 0.0% (phần trăm) | ngày giữ dạng chữ
  *   - Trang in       : A4, fit 1 trang ngang, lặp dòng tiêu đề bảng
@@ -611,7 +611,7 @@
       + 'background:#' + CHUAN.mauThuongHieu + ';color:#fff;border:none;border-radius:8px;'
       + 'padding:12px 20px;font:600 15px/1.2 "Segoe UI",Arial,sans-serif;cursor:pointer;'
       + 'box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}'
-      + '#plg-excel-btn:hover{background:#09406f}'
+      + '#plg-excel-btn:hover{background:#0A4DA2}'
       + '#plg-excel-btn:active{transform:translateY(1px)}'
       + '@media print{#plg-excel-btn{display:none!important}}';
     doc.head.appendChild(css);

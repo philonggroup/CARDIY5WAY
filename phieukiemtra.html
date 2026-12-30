@@ -16,7 +16,7 @@
   * { box-sizing: border-box; margin:0; padding:0; }
   body { font-family: "Liberation Sans","DejaVu Sans",Arial,sans-serif; color:#16202C; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   :root{
-    --g:#124A95; --gl:#E9EFF9; --gm:#1F9D55; --y:#F99C1B; --r:#D0342C; --bd:#C3CEDE;
+    --g:#0A4DA2; --gl:#E9EFF9; --gm:#1F9D55; --y:#F99C1B; --r:#D0342C; --bd:#A9C3E6;
   }
   .page { width:210mm; height:297mm; padding:5mm 6mm 4mm 6mm; position:relative; overflow:hidden; page-break-after:always; }
   .page:last-child{ page-break-after:auto; }
@@ -88,7 +88,7 @@
   .wheel .w:after{ content:""; position:absolute; left:2.2mm; top:1mm; width:1.4mm; height:1.4mm; background:var(--gm); border-radius:50%;}
   .lamps{ display:flex; flex-wrap:wrap; gap:1.5mm 2mm; }
   .lamp{ width:calc(25% - 1.5mm); text-align:center; font-size:5.8pt; line-height:1.15; }
-  .lamp .o{ width:7mm; height:7mm; border:.6pt solid #7C9AD0; border-radius:50%; margin:0 auto .5mm; }
+  .lamp .o{ width:7mm; height:7mm; border:.6pt solid #A9C3E6; border-radius:50%; margin:0 auto .5mm; }
   .kx{ font-size:7pt; margin-top:1mm; display:flex; align-items:flex-end; }
   .kx i{ flex:1; border-bottom:.4pt dotted #555; height:3.4mm; margin-left:1mm; font-style:normal;}
 
@@ -145,11 +145,11 @@
   .p2hd img{ width:44mm; }
   .p2hd .t{ font-size:8pt; color:#555; }
   .p2hd .p2meta{ display:flex; flex-direction:column; align-items:flex-end; gap:1.2mm; }
-  .p2hd .p2meta .m{ display:flex; align-items:baseline; gap:1.5mm; font-size:9.5pt; color:#0B2E63; }
+  .p2hd .p2meta .m{ display:flex; align-items:baseline; gap:1.5mm; font-size:9.5pt; color:#083B7D; }
   .p2hd .p2meta .m b{ font-weight:600; font-size:7.5pt; color:#666; }
   .p2hd .p2meta .m u{ text-decoration:none; font-weight:700; letter-spacing:.2px;
     min-width:20mm; display:inline-block; text-align:center; padding:0 1mm .3mm;
-    border-bottom:.35mm solid #124A95; }
+    border-bottom:.35mm solid #0A4DA2; }
   .p2hd .p2meta .m u.empty{ border-bottom-style:dotted; border-bottom-color:#AAB4C2; }
   .p2hd .p2meta .m u[data-mir="bs"]{ font-size:11pt; min-width:30mm; }
   #tb button.sync.off{ opacity:.45; }
@@ -161,19 +161,19 @@
   #syncBox.show{ display:flex; }
   #syncBox .c{ background:#fff; width:min(560px,92vw); border-radius:10px; padding:18px 20px 16px;
     box-shadow:0 18px 50px rgba(0,0,0,.3); font-size:13px; color:#223; }
-  #syncBox h3{ margin:0 0 8px; font-size:16px; color:#0B2E63; }
+  #syncBox h3{ margin:0 0 8px; font-size:16px; color:#083B7D; }
   #syncBox p{ margin:0 0 10px; line-height:1.5; color:#555; }
   #syncBox code{ background:#F2F4F7; padding:1px 4px; border-radius:3px; }
   #syncBox input[type=text]{ width:100%; box-sizing:border-box; padding:9px 10px; font-size:13px;
     border:1.5px solid #C6CEDA; border-radius:6px; font-family:inherit; }
-  #syncBox input[type=text]:focus{ outline:none; border-color:#124A95; }
+  #syncBox input[type=text]:focus{ outline:none; border-color:#0A4DA2; }
   #syncBox .ck{ display:flex; align-items:center; gap:6px; margin:10px 0 2px; color:#333; }
   #syncBox #syncInfo{ min-height:18px; margin:8px 0 2px; font-size:12px; color:#1F9D55; }
   #syncBox #syncInfo.bad{ color:#D0342C; }
   #syncBox .r{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
   #syncBox .r button{ padding:8px 16px; font-size:13px; border-radius:6px; cursor:pointer;
     border:1.5px solid #C6CEDA; background:#fff; font-family:inherit; }
-  #syncBox .r button.y{ background:#124A95; border-color:#124A95; color:#fff; font-weight:600; }
+  #syncBox .r button.y{ background:#0A4DA2; border-color:#0A4DA2; color:#fff; font-weight:600; }
   @media print{ #syncBox{ display:none!important; } }
   /* ===== hộp ẢNH HIỆN TRẠNG XE ===== */
   #anhBox{ position:fixed; inset:0; background:rgba(11,46,99,.45); z-index:12000;
@@ -182,40 +182,40 @@
   #anhBox .c{ background:#fff; width:min(680px,94vw); max-height:92vh; overflow:auto;
     border-radius:10px; padding:18px 20px 16px; box-shadow:0 18px 50px rgba(0,0,0,.3);
     font-size:13px; color:#223; }
-  #anhBox h3{ margin:0 0 8px; font-size:16px; color:#0B2E63; }
+  #anhBox h3{ margin:0 0 8px; font-size:16px; color:#083B7D; }
   #anhBox p{ margin:0 0 10px; line-height:1.5; color:#555; }
-  #anhBox .bs{ font-weight:700; color:#0B2E63; margin:0 0 10px; }
+  #anhBox .bs{ font-weight:700; color:#083B7D; margin:0 0 10px; }
   #anhBox .luoi{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; }
   #anhBox .o{ border:1.5px solid #C6CEDA; border-radius:8px; padding:8px; text-align:center; }
-  #anhBox .o b{ display:block; font-size:12px; color:#0B2E63; margin-bottom:6px; }
+  #anhBox .o b{ display:block; font-size:12px; color:#083B7D; margin-bottom:6px; }
   #anhBox .o .tm{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; min-height:54px; margin-bottom:6px; }
-  #anhBox .o .tm img{ width:52px; height:52px; object-fit:cover; border-radius:4px; border:1px solid #DDE3EC; }
+  #anhBox .o .tm img{ width:52px; height:52px; object-fit:cover; border-radius:4px; border:1px solid #E3EDF9; }
   #anhBox .o button{ width:100%; padding:6px 4px; font-size:12px; border-radius:6px; cursor:pointer;
-    border:1.5px solid #124A95; background:#124A95; color:#fff; font-family:inherit; }
+    border:1.5px solid #0A4DA2; background:#0A4DA2; color:#fff; font-family:inherit; }
   #anhBox #anhInfo{ min-height:18px; margin:10px 0 2px; font-size:12px; color:#1F9D55; }
   #anhBox #anhInfo.bad{ color:#D0342C; }
   #anhBox .cu{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-  #anhBox .cu img{ width:64px; height:64px; object-fit:cover; border-radius:4px; border:1px solid #DDE3EC; }
+  #anhBox .cu img{ width:64px; height:64px; object-fit:cover; border-radius:4px; border:1px solid #E3EDF9; }
   #anhBox .r{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
   #anhBox .r button{ padding:8px 16px; font-size:13px; border-radius:6px; cursor:pointer;
     border:1.5px solid #C6CEDA; background:#fff; font-family:inherit; }
-  #anhBox .r button.y{ background:#124A95; border-color:#124A95; color:#fff; font-weight:600; }
+  #anhBox .r button.y{ background:#0A4DA2; border-color:#0A4DA2; color:#fff; font-weight:600; }
   @media print{ #anhBox,#anhFile{ display:none!important; } }
   #pkgBox{ position:fixed; inset:0; background:rgba(11,46,99,.45); z-index:12000;
     display:none; align-items:center; justify-content:center; }
   #pkgBox.show{ display:flex; }
   #pkgBox .c{ background:#fff; width:min(620px,92vw); border-radius:10px; padding:18px 20px 16px;
     box-shadow:0 18px 50px rgba(0,0,0,.3); font-size:13px; color:#223; }
-  #pkgBox h3{ margin:0 0 8px; font-size:16px; color:#0B2E63; }
+  #pkgBox h3{ margin:0 0 8px; font-size:16px; color:#083B7D; }
   #pkgBox p{ margin:0 0 12px; line-height:1.5; color:#555; }
   #pkgBox .ck{ display:flex; align-items:center; gap:7px; padding:7px 9px; margin-bottom:5px;
-    border:1.5px solid #E2E7EF; border-radius:6px; cursor:pointer; }
+    border:1.5px solid #E3EDF9; border-radius:6px; cursor:pointer; }
   #pkgBox .ck i{ color:#777; font-style:italic; }
-  #pkgBox #pkgInfo{ min-height:18px; margin:9px 0 2px; font-size:12px; color:#124A95; }
+  #pkgBox #pkgInfo{ min-height:18px; margin:9px 0 2px; font-size:12px; color:#0A4DA2; }
   #pkgBox .r{ display:flex; justify-content:flex-end; gap:8px; margin-top:10px; }
   #pkgBox .r button{ padding:8px 16px; font-size:13px; border-radius:6px; cursor:pointer;
     border:1.5px solid #C6CEDA; background:#fff; font-family:inherit; }
-  #pkgBox .r button.y{ background:#124A95; border-color:#124A95; color:#fff; font-weight:600; }
+  #pkgBox .r button.y{ background:#0A4DA2; border-color:#0A4DA2; color:#fff; font-weight:600; }
   .pkglg{ font-size:6.2pt; color:#777; margin:.6mm 0 1.4mm; }
   /* cột XÁC NHẬN: chữ nhỏ hơn 1 chút để 'Thay thế' / 'Căn chỉnh' nằm gọn 1 dòng */
   table.svc td:last-child{ font-size:.88em; line-height:1.15; text-align:center; }
@@ -323,7 +323,7 @@
         <div class="tcol">
           <div class="secttl">Kiểm tra lốp xe (thay theo 3 năm / 60.000 km)</div>
           <div class="tcard">
-            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#124A95" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Trước trái</div>
+            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#0A4DA2" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Trước trái</div>
             <div class="tline"><span>Mòn / Lão hóa / Xì hơi / Phù</span><i></i><span class="chips"><span class="chip k1"></span><span class="chip k2"></span><span class="chip k3"></span></span></div>
             <div class="tline"><span>Hãng / Quy cách</span><span class="dot"></span></div>
             <div class="tline"><span>Áp suất lốp</span><span class="dot"></span><span>Bar</span></div>
@@ -331,7 +331,7 @@
             <div class="tline"><span>Độ sâu gai</span><span class="dot"></span><span>mm</span></div>
           </div>
           <div class="tcard">
-            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#124A95" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Sau trái</div>
+            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#0A4DA2" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Sau trái</div>
             <div class="tline"><span>Mòn / Lão hóa / Xì hơi / Phù</span><i></i><span class="chips"><span class="chip k1"></span><span class="chip k2"></span><span class="chip k3"></span></span></div>
             <div class="tline"><span>Hãng / Quy cách</span><span class="dot"></span></div>
             <div class="tline"><span>Áp suất lốp</span><span class="dot"></span><span>Bar</span></div>
@@ -354,7 +354,7 @@
         <div class="tcol">
           <div class="secttl">&nbsp;</div>
           <div class="tcard">
-            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#124A95" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Trước phải</div>
+            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#0A4DA2" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Trước phải</div>
             <div class="tline"><span>Mòn / Lão hóa / Xì hơi / Phù</span><i></i><span class="chips"><span class="chip k1"></span><span class="chip k2"></span><span class="chip k3"></span></span></div>
             <div class="tline"><span>Hãng / Quy cách</span><span class="dot"></span></div>
             <div class="tline"><span>Áp suất lốp</span><span class="dot"></span><span>Bar</span></div>
@@ -362,7 +362,7 @@
             <div class="tline"><span>Độ sâu gai</span><span class="dot"></span><span>mm</span></div>
           </div>
           <div class="tcard">
-            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#124A95" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Sau phải</div>
+            <div class="h"><svg class="w" viewBox="0 0 24 24" fill="none" stroke="#0A4DA2" stroke-width="1.7" stroke-linecap="round"><rect x="4.5" y="2" width="15" height="20" rx="5.5"></rect><path d="M9.3 5v14M12 4.4v15.2M14.7 5v14" stroke-width="1.15"></path></svg>Sau phải</div>
             <div class="tline"><span>Mòn / Lão hóa / Xì hơi / Phù</span><i></i><span class="chips"><span class="chip k1"></span><span class="chip k2"></span><span class="chip k3"></span></span></div>
             <div class="tline"><span>Hãng / Quy cách</span><span class="dot"></span></div>
             <div class="tline"><span>Áp suất lốp</span><span class="dot"></span><span>Bar</span></div>
@@ -555,15 +555,15 @@
 <!-- ===== PHI LONG · APP NHẬP PHIẾU KIỂM TRA XE ===== -->
 <style>
 /* ---------- Thanh công cụ ---------- */
-#tb{position:sticky;top:0;z-index:9999;background:#124A95;color:#fff;
+#tb{position:sticky;top:0;z-index:9999;background:#0A4DA2;color:#fff;
   display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:6px 10px;
   font:700 13px/1.2 Arial,Helvetica,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.28)}
 #tb .ttl{font-size:13px;letter-spacing:.2px;margin-right:4px;white-space:nowrap}
 #tb .lbl{font-weight:400;opacity:.85;font-size:12px;margin-left:4px}
 #tb button,#tb select{font:700 13px Arial;padding:0 10px;height:34px;border-radius:7px;border:0;
   cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#tb button{background:#fff;color:#124A95;white-space:nowrap}
-#tb select{background:#fff;color:#124A95;padding:0 6px}
+#tb button{background:#fff;color:#0A4DA2;white-space:nowrap}
+#tb select{background:#fff;color:#0A4DA2;padding:0 6px}
 #tb button:hover{background:#E9EFF9}
 #tb button.on{background:#F99C1B;color:#3A2600;box-shadow:inset 0 0 0 2px #fff}
 #tb button.go{background:#F99C1B;color:#3A2600}
@@ -575,23 +575,23 @@
 #more{position:absolute;z-index:10000;display:none;background:#fff;border-radius:9px;
   box-shadow:0 10px 30px rgba(0,0,0,.28);padding:6px;min-width:190px}
 #more.show{display:block}
-#more button{display:block;width:100%;text-align:left;background:#fff;color:#124A95;
+#more button{display:block;width:100%;text-align:left;background:#fff;color:#0A4DA2;
   font:700 13px Arial;padding:10px 12px;border:0;border-radius:6px;cursor:pointer}
 #more button:hover{background:#E9EFF9}
 #more button.d{color:#D0342C}
 
 /* toast */
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10002;
-  background:#0B2E63;color:#fff;font:600 13px Arial;padding:10px 16px;border-radius:20px;
+  background:#083B7D;color:#fff;font:600 13px Arial;padding:10px 16px;border-radius:20px;
   opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center}
 #toast.show{opacity:.96}
 
 /* ---------- Ô nhập: chữ MỚI đậm & to hơn chữ in sẵn ---------- */
 .ed{font-style:normal}
-.nw{font-weight:700!important;color:#0B2E63!important;line-height:1.05}
+.nw{font-weight:700!important;color:#083B7D!important;line-height:1.05}
 #doc .pg1 .nw{font-size:var(--fs1,10pt)!important}
 #doc .pg2 .nw{font-size:var(--fs2,12pt)!important}
-.ed:focus{outline:0;background:#FFF3D6;border-radius:.6mm}
+.ed:focus{outline:0;background:#FFF9CC;border-radius:.6mm}
 body.editing .ed:hover{background:#EDF3FE;border-radius:.6mm}
 
 /* ---------- Ô tick: trắng khi chưa chọn, tô full màu khi chọn ---------- */
@@ -604,9 +604,9 @@ body.editing .ed:hover{background:#EDF3FE;border-radius:.6mm}
 .box.b2.ticked{background:var(--y);border-color:var(--y)!important}
 .box.b2.ticked::after{color:#3A2600}
 .box.b3.ticked{background:var(--r);border-color:var(--r)!important}
-.cb.ticked{background:#124A95;border-color:#124A95!important}
+.cb.ticked{background:#0A4DA2;border-color:#0A4DA2!important}
 .cb.ticked::after{font-size:1.9mm}
-.chip{cursor:pointer;background:#E2E6EC!important;box-shadow:inset 0 0 0 .18mm #B6BDC7}
+.chip{cursor:pointer;background:#E3EDF9!important;box-shadow:inset 0 0 0 .18mm #B6BDC7}
 .chip.sel{box-shadow:inset 0 0 0 .18mm rgba(0,0,0,.12)}
 .chip.k1.sel{background:var(--gm)!important}
 .chip.k2.sel{background:var(--y)!important}
@@ -619,8 +619,8 @@ body.editing .ed:hover{background:#EDF3FE;border-radius:.6mm}
   background:#D0342C;color:#fff;width:22px;height:22px;margin:-11px 0 0 -11px;
   box-shadow:0 1px 4px rgba(0,0,0,.3);opacity:.9;touch-action:manipulation}
 .dx:hover{opacity:1;transform:scale(1.15)}
-.dx.col{background:#124A95}
-.dx.page{background:#0B2E63;width:26px;height:26px;font-size:14px;margin:-13px 0 0 -13px}
+.dx.col{background:#0A4DA2}
+.dx.page{background:#083B7D;width:26px;height:26px;font-size:14px;margin:-13px 0 0 -13px}
 .dx.add{background:#1F9D55;font-size:15px}
 body.delmode .ed{pointer-events:none}
 body.delmode #doc table tr:hover{background:#FDE7E5}
@@ -640,15 +640,15 @@ body.delmode #doc table tr:hover{background:#FDE7E5}
 
 /* ---------- Ô chọn Cấp bảo dưỡng ---------- */
 .lvsel{-webkit-appearance:none;appearance:none;border:0;background:transparent;outline:0;
-  font-family:inherit;font-weight:700;color:#0B2E63;width:100%;padding:0;line-height:1.05;
+  font-family:inherit;font-weight:700;color:#083B7D;width:100%;padding:0;line-height:1.05;
   font-size:var(--fs1,10pt);cursor:pointer}
-.lvtxt{display:none;font-weight:700!important;color:#0B2E63!important;
+.lvtxt{display:none;font-weight:700!important;color:#083B7D!important;
   font-size:9.5pt!important;line-height:1.05;white-space:nowrap}
 @media print{ .lvsel{display:none!important} .lvtxt{display:inline!important} }
 @media screen{ body.editing .lvsel:hover{background:#EDF3FE;border-radius:.6mm} }
 
 .svc .tot .sum{text-align:right!important;white-space:nowrap}
-.svc .tot td{background:#FFFBE6!important}
+.svc .tot td{background:#FFF9CC!important}
 
 .final .tk .sq{cursor:pointer;position:relative;border-color:#8A9099!important;background:#fff}
 .final .tk .sq.ticked{background:#1F9D55;border-color:#1F9D55!important}
@@ -659,7 +659,7 @@ body.delmode #doc table tr:hover{background:#FDE7E5}
 
 .sign{position:relative}
 .signname{position:absolute;left:1.5mm;right:1.5mm;bottom:1.2mm;min-height:4.5mm;
-  text-align:center;font-weight:700;color:#0B2E63;font-size:var(--fs1,10pt);line-height:1.15;
+  text-align:center;font-weight:700;color:#083B7D;font-size:var(--fs1,10pt);line-height:1.15;
   border-bottom:.4pt dotted #8A9099}
 .sign{cursor:text}
 .sign .t{cursor:text}
@@ -674,7 +674,7 @@ body.exporting #doc .page{box-shadow:none!important;margin:0!important}
 #expOv{position:fixed;inset:0;z-index:10005;display:none;align-items:center;justify-content:center;
   background:rgba(11,26,56,.6);color:#fff;font:700 15px Arial}
 #expOv.show{display:flex}
-#expOv .b{background:#124A95;padding:20px 26px;border-radius:12px;text-align:center;min-width:230px}
+#expOv .b{background:#0A4DA2;padding:20px 26px;border-radius:12px;text-align:center;min-width:230px}
 #expOv .sp{width:26px;height:26px;margin:0 auto 12px;border:3px solid rgba(255,255,255,.3);
   border-top-color:#F99C1B;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -698,7 +698,7 @@ body.delmode .sec:hover,body.delmode .final:hover{outline:1.5px dashed #D0342C;o
 #ask .r{display:flex;gap:8px;justify-content:flex-end}
 #ask button{font:700 13px Arial;padding:11px 16px;border:0;border-radius:7px;cursor:pointer}
 #ask .y{background:#D0342C;color:#fff}
-#ask .n{background:#E9EFF9;color:#124A95}
+#ask .n{background:#E9EFF9;color:#0A4DA2}
 
 /* ---------- Hộp hướng dẫn xuất PDF ---------- */
 #pdfBox{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;
@@ -706,16 +706,16 @@ body.delmode .sec:hover,body.delmode .final:hover{outline:1.5px dashed #D0342C;o
 #pdfBox.show{display:flex}
 #pdfBox .c{background:#fff;max-width:430px;border-radius:12px;padding:20px 22px;color:#16202C;
   box-shadow:0 18px 50px rgba(0,0,0,.4)}
-#pdfBox h3{font:800 17px Arial;color:#124A95;margin:0 0 10px}
+#pdfBox h3{font:800 17px Arial;color:#0A4DA2;margin:0 0 10px}
 #pdfBox ol{margin:0 0 14px 18px;padding:0}
 #pdfBox li{margin-bottom:6px}
-#pdfBox b{color:#124A95}
+#pdfBox b{color:#0A4DA2}
 #pdfBox .row{display:flex;gap:8px;justify-content:flex-end}
 #pdfBox button{font:700 13px Arial;padding:11px 15px;border:0;border-radius:7px;cursor:pointer}
 #pdfBox .ok{background:#F99C1B;color:#3A2600}
-#pdfBox .no{background:#E9EFF9;color:#124A95}
-#pdfBox .fn{background:#F5F7FB;border:1px solid #C9D2E8;border-radius:6px;padding:7px 9px;
-  font:700 12px monospace;color:#0B2E63;word-break:break-all;margin-bottom:12px}
+#pdfBox .no{background:#E9EFF9;color:#0A4DA2}
+#pdfBox .fn{background:#F5F7FB;border:1px solid #A9C3E6;border-radius:6px;padding:7px 9px;
+  font:700 12px monospace;color:#083B7D;word-break:break-all;margin-bottom:12px}
 
 /* ---------- In A4 ---------- */
 body.only-1 #doc .page:nth-of-type(2){display:none}

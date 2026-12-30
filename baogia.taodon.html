@@ -9,21 +9,21 @@
 :root{
   --fs:1;
   --ground:#eceef2;
-  --ground-2:#e2e5ec;
-  --chrome:#12253f;
+  --ground-2:#E3EDF9;
+  --chrome:#083B7D;
   --chrome-ink:#f2f5fa;
   --chrome-mute:#9fb0c8;
   --brand:#0A4DA2;
   --yellow:#FCE500;
-  --hdr-fill:#FFF6C9;
-  --sec-fill:#DCE8F8;
-  --yellow-soft:#FFFBE6;
+  --hdr-fill:#FFF9CC;
+  --sec-fill:#E3EDF9;
+  --yellow-soft:#FFF9CC;
   --brand-soft:#e6eefb;
   --amber:#F0A31C;
-  --amber-soft:#FEF3D6;
+  --amber-soft:#FFF9CC;
   --alert:#a4231c;
   --ok:#1d6b3f;
-  --band:#dbe7f8;
+  --band:#E3EDF9;
   --paper:#ffffff;
   --ink:#101418;
   --ink-2:#3d454f;
@@ -31,13 +31,13 @@
   --rule:#0f1418;
   --hair:#b9c0ca;
   --field:#8e98a5;
-  --focus:#0a63c9;
+  --focus:#0A4DA2;
 }
 :root:not([data-theme="light"]){
   @media (prefers-color-scheme: dark){
     --ground:#0d1117;
     --ground-2:#161c25;
-    --chrome:#0a1220;
+    --chrome:#083B7D;
     --chrome-ink:#e8eef7;
     --chrome-mute:#8394ad;
   }
@@ -46,7 +46,7 @@
   :root:not([data-theme="light"]){
     --ground:#0d1117;
     --ground-2:#161c25;
-    --chrome:#0a1220;
+    --chrome:#083B7D;
     --chrome-ink:#e8eef7;
     --chrome-mute:#8394ad;
   }
@@ -54,7 +54,7 @@
 :root[data-theme="dark"]{
   --ground:#0d1117;
   --ground-2:#161c25;
-  --chrome:#0a1220;
+  --chrome:#083B7D;
   --chrome-ink:#e8eef7;
   --chrome-mute:#8394ad;
 }
@@ -88,8 +88,8 @@ body{
 }
 .tab:hover,.act-btn:hover{background:rgba(255,255,255,.18)}
 .tab[aria-selected="true"]{background:#fff;color:var(--brand);}
-.act-btn.go{background:var(--brand);border-color:#2f6ad0}
-.act-btn.go:hover{background:#12489f}
+.act-btn.go{background:var(--brand);border-color:#0A4DA2}
+.act-btn.go:hover{background:#0A4DA2}
 .act-btn.gam{background:#5b3a86;border-color:#7149a8}
 .act-btn.gam:hover{background:#472c69}
 .g2{display:inline-flex;align-items:center;gap:5px}
@@ -106,7 +106,7 @@ body{
 .act-btn.xls{background:#1d6b3f;border-color:#2c8a54}
 .act-btn.xls:hover{background:#155230}
 .toastx{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;
-  background:#12253f;color:#eaf0fa;padding:9px 16px;border-radius:8px;font:600 13px/1.35 "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:#083B7D;color:#eaf0fa;padding:9px 16px;border-radius:8px;font:600 13px/1.35 "Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
   box-shadow:0 8px 26px rgba(0,0,0,.28);max-width:420px;text-align:center}
 .bar label.chk{
   display:inline-flex;align-items:center;gap:7px;
@@ -193,7 +193,7 @@ tr.sec td{
   background:var(--sec-fill);color:var(--brand);font-weight:700;font-size:calc(11.4px * var(--fs,1));
   letter-spacing:.02em;padding:4px 6px;
 }
-tr.sec input{border-bottom-color:#8fa9cf;color:var(--brand)}
+tr.sec input{border-bottom-color:#A9C3E6;color:var(--brand)}
 tr.sub td{font-weight:700;background:#f2f6fc}
 tr.sub .lb{text-align:right;letter-spacing:.02em}
 /* ===== AN NHOM KHONG CO HANG (chot 30/11/2026) =====
@@ -204,7 +204,7 @@ table.it.motnhom tr.sub{display:none}
 .grpbtns{display:inline-flex;gap:6px;flex-wrap:wrap}
 .grpbtns .gbtn{
   font:600 12px/1 system-ui,"Segoe UI",Arial;color:var(--brand);background:#fff;
-  border:1px dashed #8fa9cf;border-radius:6px;padding:6px 9px;cursor:pointer}
+  border:1px dashed #A9C3E6;border-radius:6px;padding:6px 9px;cursor:pointer}
 .grpbtns .gbtn:hover{background:#f2f6fc}
 tr.grand td{font-weight:800;background:var(--yellow-soft)}
 tr.grand .lb{text-align:right}
@@ -216,19 +216,19 @@ td.act{border:none;text-align:center;background:transparent}
 .x:hover{color:var(--alert)}
 .addrow{
   font-family:inherit;font-size:calc(11.5px * var(--fs,1));font-weight:600;color:var(--brand);
-  background:var(--brand-soft);border:1px dashed #9dbaf0;border-radius:6px;
+  background:var(--brand-soft);border:1px dashed #A9C3E6;border-radius:6px;
   padding:4px 12px;cursor:pointer;margin-top:5px;
 }
-.addrow:hover{background:#d6e3f8}
-.addrow.sec2{color:#124A95;background:#e6eefb;border-color:#9dbaf0}
-.addrow.sec2:hover{background:#d6e3f8}
+.addrow:hover{background:#E3EDF9}
+.addrow.sec2{color:#0A4DA2;background:#e6eefb;border-color:#A9C3E6}
+.addrow.sec2:hover{background:#E3EDF9}
 tr.sec .rom{font-weight:800;margin-right:2px}
 tr.sec .i-sec{width:auto;min-width:150px;display:inline-block;font-weight:700;border-bottom-color:#7ea882}
 tr.sec .i-secnote{width:auto;min-width:150px;display:inline-block;border-bottom-color:#7ea882;font-weight:500}
 tr.sec .secbtns{float:right;display:inline-flex;gap:5px}
 tr.sec .sbtn{
   font-family:inherit;font-size:calc(10.4px * var(--fs,1));font-weight:700;border-radius:5px;cursor:pointer;
-  padding:1px 7px;border:1px solid #8fabd4;background:#fff;color:#124A95;
+  padding:1px 7px;border:1px solid #A9C3E6;background:#fff;color:#0A4DA2;
 }
 tr.sec .sbtn.del{border-color:#e0a9a6;color:#a4231c}
 tr.sec .sbtn:hover{background:#f2f6fc}
@@ -296,7 +296,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .bh li{margin-top:.5px}
 .bh .note{margin-top:4px;font-size:calc(9.4px * var(--fs,1));font-style:italic;color:var(--ink-3);border-top:1px dotted var(--hair);padding-top:3px}
 .slogan{
-  margin-top:auto;background:var(--sec-fill);color:var(--brand);border-top:1.2px solid #b7cdee;border-bottom:1.2px solid #b7cdee;text-align:center;font-weight:700;
+  margin-top:auto;background:var(--sec-fill);color:var(--brand);border-top:1.2px solid #A9C3E6;border-bottom:1.2px solid #A9C3E6;text-align:center;font-weight:700;
   font-size:calc(10.4px * var(--fs,1));letter-spacing:.03em;padding:5px 8px;margin:8px 0;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
@@ -1316,16 +1316,16 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
   '<fonts count="6">' +
     '<font><sz val="10"/><name val="Arial"/></font>' +
     '<font><b/><sz val="10"/><name val="Arial"/></font>' +
-    '<font><b/><sz val="16"/><color rgb="FF00368C"/><name val="Arial"/></font>' +
+    '<font><b/><sz val="16"/><color rgb="FF0A4DA2"/><name val="Arial"/></font>' +
     '<font><i/><sz val="9"/><color rgb="FF555555"/><name val="Arial"/></font>' +
-    '<font><b/><sz val="10"/><color rgb="FF00368C"/><name val="Arial"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FF0A4DA2"/><name val="Arial"/></font>' +
     '<font><i/><b/><sz val="10"/><name val="Arial"/></font>' +
   '</fonts>' +
   '<fills count="5">' +
     '<fill><patternFill patternType="none"/></fill>' +
     '<fill><patternFill patternType="gray125"/></fill>' +
     '<fill><patternFill patternType="solid"><fgColor rgb="FFEEF1F5"/><bgColor indexed="64"/></patternFill></fill>' +
-    '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF8E3"/><bgColor indexed="64"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF9CC"/><bgColor indexed="64"/></patternFill></fill>' +
     '<fill><patternFill patternType="solid"><fgColor rgb="FFDFF0DC"/><bgColor indexed="64"/></patternFill></fill>' +
   '</fills>' +
   '<borders count="2">' +
@@ -1873,7 +1873,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .md.on{display:flex}
 .mdbox{background:#fff;color:#101418;width:min(680px,100%);border-radius:12px;
     box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
-.mdhd{background:#12253f;color:#eaf0fa;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.mdhd{background:#083B7D;color:#eaf0fa;padding:12px 18px;display:flex;align-items:center;gap:10px}
 .mdhd h3{font-size:15px;font-weight:700;flex:1;margin:0}
 .mdhd button{background:rgba(255,255,255,.12);border:none;color:#eaf0fa;font:700 15px/1 Arial;
     padding:5px 10px;border-radius:6px;cursor:pointer}
@@ -1883,19 +1883,19 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .frm label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#3d454f}
 .frm input,.frm select{font:inherit;font-size:13.5px;padding:6px 9px;border:1px solid #b9c0ca;border-radius:6px;background:#fff;color:#101418}
 .frm input{width:120px}
-.frm .go{background:#00368c;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer}
-.frm .go:hover{background:#12489f}
-.lvl{font-size:13px;font-weight:700;padding:8px 12px;border-radius:8px;background:#e7eefb;color:#00368c;margin-bottom:10px}
+.frm .go{background:#0A4DA2;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer}
+.frm .go:hover{background:#0A4DA2}
+.lvl{font-size:13px;font-weight:700;padding:8px 12px;border-radius:8px;background:#e7eefb;color:#0A4DA2;margin-bottom:10px}
 .lvl.warn{background:#fdecec;color:#a4231c}
-.items{border:1px solid #dde2e9;border-radius:8px;max-height:320px;overflow:auto}
+.items{border:1px solid #E3EDF9;border-radius:8px;max-height:320px;overflow:auto}
 .items .it2{display:flex;align-items:center;gap:9px;padding:7px 12px;border-bottom:1px solid #eef1f5;font-size:13px}
 .items .it2:last-child{border-bottom:none}
 .items .it2:hover{background:#f7f9fb}
-.items input[type=checkbox]{width:16px;height:16px;accent-color:#00368c;flex:0 0 auto}
+.items input[type=checkbox]{width:16px;height:16px;accent-color:#0A4DA2;flex:0 0 auto}
 .items .nm2{flex:1}
 .items .dv{font-size:11.5px;color:#6b7480;background:#f0f2f6;border-radius:4px;padding:1px 7px}
 .items .note2{font-size:11.5px;color:#8a5a12;font-style:italic}
-.mdft{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;background:#f7f9fb;border-top:1px solid #e6eaef}
+.mdft{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;background:#f7f9fb;border-top:1px solid #E3EDF9}
 .mdft button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:7px;cursor:pointer;border:1px solid #c3cad3;background:#fff;color:#3d454f}
 .mdft button.add{background:#1d6b3f;border-color:#1d6b3f;color:#fff}
 .mdft button.add:hover{background:#155230}
@@ -1903,17 +1903,17 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 .filt{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 12px;background:#f4f6f9;border-radius:8px;margin-bottom:10px;font-size:12.5px}
 .filt b{font-weight:700;color:#3d454f}
 .filt label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
-.filt .tagR{color:#a4231c}.filt .tagI{color:#00368c}.filt .tagA{color:#8a5a12}
+.filt .tagR{color:#a4231c}.filt .tagI{color:#0A4DA2}.filt .tagA{color:#8a5a12}
 .sbtn2{font:600 11.5px/1 inherit;padding:5px 10px;border:1px solid #b9c0ca;border-radius:6px;
   background:#fff;color:#3d454f;cursor:pointer}
 .sbtn2:hover{background:#eef1f5}
 .tag.X{background:#f0f2f6;color:#8b95a1}
 .it2.off .nm2{color:#8b95a1}
 .grp{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b7480;
-     background:#f0f2f6;padding:5px 12px;border-bottom:1px solid #e2e6ec}
+     background:#f0f2f6;padding:5px 12px;border-bottom:1px solid #E3EDF9}
 .tag{font:800 10px/1 Arial;padding:3px 6px;border-radius:4px;flex:0 0 auto}
 .tag.R{background:#fdecec;color:#a4231c}
-.tag.I{background:#e7eefb;color:#00368c}
+.tag.I{background:#e7eefb;color:#0A4DA2}
 .tag.A{background:#fdf3e2;color:#8a5a12}
 .hh{font-size:11.5px;color:#1d6b3f;font-weight:700;min-width:52px;text-align:right}
 .lab{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px;padding:11px 12px;
@@ -2280,8 +2280,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
 <style>
 .side{display:inline-flex;border:1px solid #c3cad3;border-radius:6px;overflow:hidden;flex:0 0 auto}
 .side button{font:600 11.5px/1 inherit;padding:4px 9px;border:none;background:#fff;color:#6b7480;cursor:pointer}
-.side button+button{border-left:1px solid #dde2e9}
-.side button.on{background:#00368c;color:#fff}
+.side button+button{border-left:1px solid #E3EDF9}
+.side button.on{background:#0A4DA2;color:#fff}
 .side button:hover:not(.on){background:#eef1f5}
 .gmnote{font-size:11.5px;color:#6b7480;margin-left:6px}
 </style>
@@ -3290,8 +3290,8 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
  * CHUẨN ĐỊNH DẠNG (chốt 22/10/2026):
  *   - Phông chữ      : Times New Roman
  *   - Cỡ chữ         : nội dung 12 | tiêu đề 16 đậm | ghi chú 11 nghiêng
- *   - Màu thương hiệu: #0B5394 (nền tiêu đề bảng, chữ trắng đậm)
- *   - Dòng tổng cộng : nền #DCE6F1, chữ đậm
+ *   - Màu thương hiệu: #0A4DA2 (nền tiêu đề bảng, chữ trắng đậm)
+ *   - Dòng tổng cộng : nền #E3EDF9, chữ đậm
  *   - Khung viền     : thin, màu #000000, toàn bộ ô dữ liệu
  *   - Định dạng số   : #,##0 (tiền) | 0.0% (phần trăm) | ngày giữ dạng chữ
  *   - Trang in       : A4, fit 1 trang ngang, lặp dòng tiêu đề bảng
@@ -3894,7 +3894,7 @@ table.sum td.v input{text-align:right;border-bottom-style:dashed}
       + 'background:#' + CHUAN.mauThuongHieu + ';color:#fff;border:none;border-radius:8px;'
       + 'padding:12px 20px;font:600 15px/1.2 "Segoe UI",Arial,sans-serif;cursor:pointer;'
       + 'box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}'
-      + '#plg-excel-btn:hover{background:#09406f}'
+      + '#plg-excel-btn:hover{background:#0A4DA2}'
       + '#plg-excel-btn:active{transform:translateY(1px)}'
       + '@media print{#plg-excel-btn{display:none!important}}';
     doc.head.appendChild(css);
