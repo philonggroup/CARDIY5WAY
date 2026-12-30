@@ -391,6 +391,11 @@
   mrow('Tổng tiền:', tongTT, 'pay');
   mrow('Khách trả:', khachTra);
   mrow('Tổng Thanh toán:', conNo, 'debt');
+  /* Ngay hen thanh toan: chi hien khi con no va link co &ngayhen= (chi nhan dang dd/mm/yyyy) */
+  var ngayHen = g('ngayhen');
+  if(conNo>0 && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(ngayHen)){
+    m+='<tr class="debt"><td class="ml">Ngày hẹn thanh toán:</td><td class="mv">'+ngayHen+'</td></tr>';
+  }
   document.getElementById('moneyBody').innerHTML=m;
 
   document.getElementById('f_bangchu').textContent='Bằng chữ: '+docSo(conNo);

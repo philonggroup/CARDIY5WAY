@@ -659,6 +659,18 @@
                     tableBody.appendChild(trCN2);
                 }
 
+                /* Ngay hen thanh toan: chi hien khi con no va link co &ngayhen= (dd/mm/yyyy) */
+                var ngayHen = urlParams.get('ngayhen') || '';
+                var conLai = (coNoCu && noCu !== 0) ? (tongThanhToan - kt)
+                             : ((conNo && conNo !== 'null') ? (parseNum(decodeURIComponent(conNo)) || 0) : 0);
+                if (conLai > 0 && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(ngayHen)) {
+                    var trNH = document.createElement('tr');
+                    trNH.className = 'summary-row';
+                    trNH.style.color = '#e53935';
+                    trNH.innerHTML = '<td colspan="4">Ngày hẹn thanh toán</td><td style="text-align:right;white-space:nowrap">' + ngayHen + '</td>';
+                    tableBody.appendChild(trNH);
+                }
+
                 if (noiDungThuc !== "") {
                     const trND = document.createElement('tr');
                     trND.className = 'discount-reason';
