@@ -95,6 +95,8 @@
     .sheet{width:auto;min-height:auto;margin:0;padding:6mm 7mm;box-shadow:none}
     @page{size:A4;margin:6mm}
   }
+  /* 30/12/2026: in giu dung mau nen nhu tren man hinh */
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
@@ -409,7 +411,7 @@
   }
 
   /* ---- tự cập nhật bản mới (chống cache) rồi mới in ---- */
-  var PAGE_VER='30/12/2026 v11 - an ghi chu khi mo tu hoa don thanh toan';
+  var PAGE_VER='30/12/2026 v12 - in giu mau nhu mau chuan';
   var verEl=document.getElementById('verTag'); if(verEl) verEl.textContent='Bản '+PAGE_VER;
 
   function doPrint(){ if(P.get('noautoprint')!=='true') setTimeout(function(){ window.print(); }, 700); }
