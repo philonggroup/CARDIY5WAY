@@ -356,7 +356,7 @@
 
   var gc=g('ghichu')||g('noidungchietkhau');
   gc=gc.replace(/^Ghi\s*chú\s*:\s*/i,'').trim();
-  if(gc){ var e=document.getElementById('f_ghichu'); e.style.display='block'; e.textContent='Ghi chú: '+gc; }
+  if(gc && P.get('anghichu')!=='1'){ var e=document.getElementById('f_ghichu'); e.style.display='block'; e.textContent='Ghi chú: '+gc; }
 
   /* ---- khối tiền chuẩn kế toán ---- */
   var ckTong   = ckDong + parseNum(g('chietkhau'));
@@ -409,7 +409,7 @@
   }
 
   /* ---- tự cập nhật bản mới (chống cache) rồi mới in ---- */
-  var PAGE_VER='31/10/2026 v10 - tien theo gia ban that, CK chi de trinh bay';
+  var PAGE_VER='30/12/2026 v11 - an ghi chu khi mo tu hoa don thanh toan';
   var verEl=document.getElementById('verTag'); if(verEl) verEl.textContent='Bản '+PAGE_VER;
 
   function doPrint(){ if(P.get('noautoprint')!=='true') setTimeout(function(){ window.print(); }, 700); }
